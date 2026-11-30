@@ -56,9 +56,9 @@ In Meta for Developers -> your app -> **App settings** -> **Basic**:
 
 | Field | Value |
 |---|---|
-| Privacy policy URL | `https://thecatalystfactory.com/privacy.html` |
-| Terms of service URL | `https://thecatalystfactory.com/terms.html` |
-| User data deletion | Data deletion instructions URL: `https://thecatalystfactory.com/data-deletion.html` |
+| Privacy policy URL | `https://thecatalystfactory.com/privacy` |
+| Terms of service URL | `https://thecatalystfactory.com/terms` |
+| User data deletion | Data deletion instructions URL: `https://thecatalystfactory.com/data-deletion` |
 | App domain | `thecatalystfactory.com` |
 | Category | Business and pages |
 
