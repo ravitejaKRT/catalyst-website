@@ -1,0 +1,12 @@
+// Cloudflare Workers settings: serve the built site (dist/) as static files.
+// Cloudflare runs `node build.js` (build command), then `npx wrangler deploy`.
+{
+  "name": "catalyst-website",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // /privacy serves privacy.html, and unknown paths get a 404.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
