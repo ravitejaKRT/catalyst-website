@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cancellation and refunds | {{businessName}}</title>
+  <meta name="description" content="Cancellation and refund policy for {{productName}} subscriptions.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://{{domain}}/refunds.html">
+</head>
+<body>
+  <!--#header-->
+  <main class="wrap prose">
+    <h1>Cancellation and refunds</h1>
+    <p class="meta">Last updated: {{lastUpdated}}</p>
+
+    <p>This policy covers payments made to {{businessName}} for {{productName}} (subscriptions and setup fees).</p>
+
+    <div class="note">
+      <p><strong>Bought something from a creator?</strong> Products are sold by the creator, not by {{businessName}}. Returns and refunds for products are handled by the creator under their own policy; please contact them on WhatsApp.</p>
+    </div>
+
+    <h2>Cancelling a subscription</h2>
+    <ul>
+      <li>You can cancel at any time by emailing <a href="mailto:{{supportEmail}}">{{supportEmail}}</a> from the account's admin email.</li>
+      <li>Cancellation takes effect at the end of the current billing period; you keep access until then.</li>
+    </ul>
+
+    <h2>Refunds</h2>
+    <ul>
+      <li>If you cancel within {{subscriptionRefundDays}} days of your first payment, we refund it in full.</li>
+      <li>After that, payments for the current period are not refunded, except where the service was unavailable for a long period because of a fault on our side, or where the law requires a refund.</li>
+      <li>One-time setup, onboarding and training fees are refundable only if the work has not started.</li>
+      <li>If we charge you by mistake, we refund it in full.</li>
+      <li>Approved refunds go back to the original payment method within 7 working days; your bank may take a few more days.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:{{supportEmail}}">{{supportEmail}}</a> or call <a href="tel:{{phoneDigits}}">{{phone}}</a>, {{hours}}.</p>
+  </main>
+  <!--#footer-->
+</body>
+</html>

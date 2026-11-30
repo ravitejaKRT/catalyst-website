@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data deletion | {{businessName}}</title>
+  <meta name="description" content="How to ask {{businessName}} to delete your data.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://{{domain}}/data-deletion.html">
+</head>
+<body>
+  <!--#header-->
+  <main class="wrap prose">
+    <h1>Data deletion</h1>
+    <p class="meta">Last updated: {{lastUpdated}}</p>
+
+    <p>You can ask us to delete the personal data {{productName}} holds about you. How it works depends on who you are.</p>
+
+    <h2>If you are a customer of a creator</h2>
+    <p>Your messages, orders and addresses are held on behalf of the creator you bought from.</p>
+    <ol class="steps">
+      <li>Ask the creator on WhatsApp to delete your data, <strong>or</strong> email us at <a href="mailto:{{grievanceEmail}}">{{grievanceEmail}}</a> with the subject "Delete my data", your WhatsApp number, and the name of the creator or shop.</li>
+      <li>We confirm the request with you, usually by WhatsApp or email, so that nobody else can delete your data.</li>
+      <li>Within {{deletionDays}} days, your name, number, messages and addresses are deleted from that creator's account, or made anonymous where order records must be kept for tax law. We confirm when it is done.</li>
+    </ol>
+
+    <h2>If you are a creator or a team member</h2>
+    <ol class="steps">
+      <li>Email <a href="mailto:{{supportEmail}}">{{supportEmail}}</a> from the email address on the account, asking to close it and delete its data. An admin can also remove individual team members from the Team page at any time.</li>
+      <li>We confirm the request with the account's admin.</li>
+      <li>Within {{deletionDays}} days, the account, its catalogue, photos, conversations and customer data are deleted, except billing records the law requires us to keep. We confirm when it is done.</li>
+    </ol>
+
+    <h2>Removing WhatsApp access</h2>
+    <p>Creators can also disconnect {{productName}} from their WhatsApp Business account at any time in Meta Business settings. From then on we receive no new messages; data already stored is deleted on request as above.</p>
+
+    <h2>Questions</h2>
+    <p>Grievance officer: {{grievanceOfficer}}, <a href="mailto:{{grievanceEmail}}">{{grievanceEmail}}</a>. See also our <a href="/privacy.html">privacy policy</a>.</p>
+  </main>
+  <!--#footer-->
+</body>
+</html>
