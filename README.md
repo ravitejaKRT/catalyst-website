@@ -68,6 +68,21 @@ customers who wrote first are messaged, and that creators must follow the
 WhatsApp Business Messaging and Commerce policies: the points Meta's review
 looks for. Keep those statements true as the product changes.
 
+## 6. Search engines and link previews
+
+`node build.js` also writes `sitemap.xml` and `robots.txt`, and adds to each
+page the tags that WhatsApp, Instagram and others use for link previews. The
+home page also gets structured data (business details, product, and the FAQ)
+taken from `site.config.json` and from the FAQ section of `src/index.html`.
+
+- Each page's `<title>` and `<meta name="description">` are what Google shows;
+  keep titles under about 60 characters and descriptions under about 155.
+- `src/og.png` (1200 x 630) is the link-preview picture; `src/icon.png` is the
+  logo and phone home-screen icon.
+- A new page is added to the sitemap when it has a `<link rel="canonical">`.
+- After the first deploy, submit `https://thecatalystfactory.com/sitemap.xml`
+  in Google Search Console -> **Sitemaps**.
+
 ## Note
 
 The policies are a sensible starting point for a business that takes orders

@@ -53,6 +53,95 @@ const fill = (html) => html.replace(/\{\{(\w+)\}\}/g, (match, key, at) => {
   return isTodo(values[key]) && !insideTag(html, at) ? `<mark class="todo">${value}</mark>` : value;
 });
 
+// ---- SEO: social tags, structured data, sitemap ----
+const origin = `https://${config.domain}`;
+const attr = (html, re) => (html.match(re) || [])[1] || '';
+/** JSON-LD block; "<" is escaped so the data can never close the script tag. */
+const jsonLd = (data) => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+const unescapeHtml = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const plainText = (html) => unescapeHtml(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+
+/** Structured data for the home page: who the business is, and what the product is. */
+const homeData = (html, description) => {
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': `${origin}/#organization`,
+      name: config.businessName,
+      url: `${origin}/`,
+      logo: `${origin}/icon.png`,
+      email: config.email,
+      telephone: values.phoneDigits,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: config.registeredAddress,
+        addressLocality: config.city,
+        addressRegion: config.state,
+        postalCode: config.pincode,
+        addressCountry: 'IN',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: config.supportEmail,
+        telephone: values.phoneDigits,
+        areaServed: 'IN',
+        availableLanguage: ['en', 'hi'],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: config.businessName,
+      url: `${origin}/`,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${origin}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: config.productName,
+      url: `${origin}/`,
+      description,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      publisher: { '@id': `${origin}/#organization` },
+    },
+  ];
+  // The FAQ is read from the page itself, so the data always matches what visitors see.
+  const faq = (html.match(/<section id="faq"[\s\S]*?<\/section>/) || [''])[0];
+  const questions = [...faq.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(([, q, a]) => ({
+    '@type': 'Question',
+    name: plainText(q),
+    acceptedAnswer: { '@type': 'Answer', text: plainText(a) },
+  }));
+  if (questions.length) {graph.push({ '@type': 'FAQPage', '@id': `${origin}/#faq`, mainEntity: questions });}
+  return { '@context': 'https://schema.org', '@graph': graph };
+};
+
+/** Add link-preview tags (and, on the home page, structured data) to a built page. */
+const sitemap = [];
+const addSeo = (html, name) => {
+  const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
+  if (!canonical || /<meta name="robots" content="[^"]*noindex/.test(html)) {return html;}
+  const title = attr(html, /<title>([^<]*)<\/title>/);
+  const description = attr(html, /<meta name="description" content="([^"]*)"/);
+  sitemap.push(canonical);
+  const tags = `  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escapeHtml(config.businessName)}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${origin}/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(config.businessName)}">
+  <meta name="twitter:card" content="summary_large_image">
+`;
+  const data = name === 'index.html' ? jsonLd(homeData(html, unescapeHtml(description))) : '';
+  return html.replace('</head>', `${tags}${data}</head>`);
+};
+
 const header = fs.readFileSync(path.join(SRC, '_header.html'), 'utf8');
 const footer = fs.readFileSync(path.join(SRC, '_footer.html'), 'utf8');
 
@@ -64,11 +153,24 @@ for (const name of fs.readdirSync(SRC)) {
   const from = path.join(SRC, name);
   if (name.endsWith('.html')) {
     const page = fs.readFileSync(from, 'utf8').replace('<!--#header-->', header).replace('<!--#footer-->', footer);
-    fs.writeFileSync(path.join(DIST, name), fill(page));
+    fs.writeFileSync(path.join(DIST, name), addSeo(fill(page), name));
   } else {
     fs.copyFileSync(from, path.join(DIST, name));
   }
 }
+
+// For search engines: the list of pages, and where to find it.
+sitemap.sort();
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
+</urlset>
+`);
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${origin}/sitemap.xml
+`);
 
 // Cloudflare Pages: security headers for every page.
 fs.writeFileSync(path.join(DIST, '_headers'), `/*

@@ -100,3 +100,6 @@ h2 { font-size: 1.4rem; margin: 0 0 12px; }
 .badge.live { background: #e3f4e6; color: #1d6b31; }
 .badge.soon { background: var(--band); color: var(--muted); border: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { .badge.live { background: #1d3a24; color: #9ad9a8; } }
+
+.faq h3 { font-size: 1.05rem; margin: 20px 0 4px; }
+.faq p { margin: 0; color: var(--muted); }
