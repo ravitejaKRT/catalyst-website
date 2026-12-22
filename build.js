@@ -72,6 +72,7 @@ const homeData = (html, description) => {
       logo: `${origin}/icon.png`,
       email: config.email,
       telephone: values.phoneDigits,
+      ...(config.facebook && { sameAs: [config.facebook] }),
       address: {
         '@type': 'PostalAddress',
         streetAddress: config.registeredAddress,
