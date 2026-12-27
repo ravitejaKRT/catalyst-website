@@ -13,6 +13,20 @@ Keep `businessName` exactly as registered: **The Catalyst Factory**.
 `gstin` is optional (leave it empty to hide it). The returns, refunds and
 delivery days are defaults; change them to what you really offer.
 
+### Sales channels
+
+`channels` in `site.config.json` is the one list of where orders come from.
+When a channel launches, change its `status` from `soon` to `live` and build:
+its badge, the sample shop and the FAQ answer all follow. Page titles, meta
+descriptions and `whatsapp-order-management.html` are written by hand.
+
+### The sample shop
+
+The shop on the home page runs in the visitor's browser (`src/shop.js`) with
+made-up sarees and customers. It sends nothing anywhere. The products and
+starting stock are at the top of that file. `src/enquiry.js` writes the
+message in the contact section; the visitor sends it from their own app.
+
 ## 2. Build
 
 ```

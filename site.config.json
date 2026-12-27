@@ -4,7 +4,6 @@
   "domain": "thecatalystfactory.com",
   "productName": "The Catalyst Factory",
   "tagline": "One system for every order: WhatsApp, Instagram, your website and your shop counter",
-  "about": "The Catalyst Factory keeps your orders, stock, payments, customers and team together. WhatsApp orders work today; your own website, shop counter billing and Instagram order links are coming soon.",
   "registeredAddress": "C-123, Vijayaramapuram Agraharam, Rambilli",
   "city": "Anakapalli District",
   "state": "Andhra Pradesh",
@@ -21,5 +20,54 @@
   "grievanceEmail": "thecatalystfactory@gmail.com",
   "subscriptionRefundDays": "7",
   "deletionDays": "30",
-  "lastUpdated": ""
+  "lastUpdated": "",
+  "_channelsHelp": "Sales channels, in the order shown. status is live, soon or planned; changing it updates the badges, the sample shop and the FAQ. demo: true puts the channel in the sample shop. inText is the name inside a sentence, where it differs.",
+  "channels": [
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "status": "live",
+      "demo": true,
+      "text": "Orders are read from chats on your own business number."
+    },
+    {
+      "id": "api",
+      "name": "Your own systems",
+      "inText": "the API for your own systems",
+      "status": "live",
+      "demo": false,
+      "text": "A documented API for orders, products and customers."
+    },
+    {
+      "id": "website",
+      "name": "Your website",
+      "inText": "your own website",
+      "status": "soon",
+      "demo": true,
+      "text": "A storefront on your own domain, with UPI and cash on delivery."
+    },
+    {
+      "id": "counter",
+      "name": "Shop counter",
+      "inText": "the shop counter",
+      "status": "soon",
+      "demo": true,
+      "text": "Quick billing for walk-in customers, with a GST bill."
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "status": "soon",
+      "demo": true,
+      "text": "Order links and product codes for posts and reels."
+    },
+    {
+      "id": "marketplaces",
+      "name": "Marketplaces",
+      "inText": "marketplaces",
+      "status": "planned",
+      "demo": false,
+      "text": "Orders and stock kept in step with the marketplaces you sell on."
+    }
+  ]
 }

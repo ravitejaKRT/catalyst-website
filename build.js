@@ -39,6 +39,29 @@ const values = {
   phoneDigits: String(config.phone || '').replace(/[^\d+]/g, ''),
 };
 
+// ---- Sales channels: every mention of what is live or coming comes from the config ----
+const STATUS = { live: 'Live', soon: 'Coming soon', planned: 'Planned' };
+const channels = config.channels || [];
+for (const c of channels) {
+  if (!STATUS[c.status]) {throw new Error(`Channel "${c.name}": status must be one of ${Object.keys(STATUS).join(', ')}`);}
+}
+const named = (status) => channels.filter((c) => c.status === status).map((c) => c.inText || c.name);
+const listOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+values.channelSummary = [['Live today', 'live'], ['Coming soon', 'soon'], ['Planned', 'planned']]
+  .filter(([, status]) => named(status).length)
+  .map(([label, status]) => `${label}: ${listOf(named(status))}.`).join(' ');
+
+const demoChannels = channels.filter((c) => c.demo);
+/** Placeholders that expand to HTML rather than to escaped text. */
+const blocks = {
+  channelList: () => channels.map((c) => `<li class="${c.status}">
+          <h3>${escapeHtml(c.name)}</h3> <span class="badge ${c.status}">${STATUS[c.status]}</span>
+          <p>${escapeHtml(c.text)}</p>
+        </li>`).join('\n        '),
+  demoChannels: () => demoChannels.map((c, i) => `<label><input type="radio" name="channel" value="${escapeHtml(c.id)}" data-name="${escapeHtml(c.name)}" data-in="${escapeHtml(c.inText || c.name)}" data-status="${c.status}"${i === 0 ? ' checked' : ''}><span>${escapeHtml(c.name)}</span></label>`).join('\n            '),
+  enquiryChannels: () => [...demoChannels.map((c) => c.name), 'Phone calls'].map((name, i) => `<label><input type="checkbox" id="from-${i}" name="from" value="${escapeHtml(name)}"><span>${escapeHtml(name)}</span></label>`).join('\n            '),
+};
+
 const isTodo = (v) => /^TODO\b/.test(String(v));
 /** Is position `at` inside a tag (an attribute value) rather than in page text? */
 const insideTag = (html, at) => html.lastIndexOf('<', at) > html.lastIndexOf('>', at);
@@ -47,6 +70,7 @@ const fill = (html) => html.replace(/\{\{(\w+)\}\}/g, (match, key, at) => {
   if (key === 'gstinLine') {
     return [config.udyam && `<p>Udyam registration: ${escapeHtml(config.udyam)}</p>`, config.gstin && `<p>GSTIN: ${escapeHtml(config.gstin)}</p>`].filter(Boolean).join('');
   }
+  if (key in blocks) {return blocks[key]();}
   if (!(key in values)) {throw new Error(`Unknown placeholder {{${key}}}`);}
   const value = escapeHtml(values[key]);
   // Draft preview: highlight unfilled values in the visible text only.
@@ -110,7 +134,7 @@ const homeData = (html, description) => {
   ];
   // The FAQ is read from the page itself, so the data always matches what visitors see.
   const faq = (html.match(/<section id="faq"[\s\S]*?<\/section>/) || [''])[0];
-  const questions = [...faq.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(([, q, a]) => ({
+  const questions = [...faq.matchAll(/<h3>([\s\S]*?)<\/h3>\s*(?:<\/summary>\s*)?<p>([\s\S]*?)<\/p>/g)].map(([, q, a]) => ({
     '@type': 'Question',
     name: plainText(q),
     acceptedAnswer: { '@type': 'Answer', text: plainText(a) },
@@ -178,7 +202,7 @@ fs.writeFileSync(path.join(DIST, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'
 `);
 
 if (draft && todo.length) {
